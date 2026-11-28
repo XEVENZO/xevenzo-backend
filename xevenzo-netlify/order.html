@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ml"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XEVENZO - Order</title>
+<style>body{font-family:system-ui;background:#f0f2f5;padding:16px} .card{max-width:420px;margin:auto;background:#fff;padding:20px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.1)} h2{margin:0 0 4px} input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;font-size:16px} button{width:100%;padding:14px;background:#25D366;color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:700} .pay{display:flex;gap:10px} .pay label{flex:1;text-align:center;border:2px solid #ddd;padding:12px;border-radius:10px;cursor:pointer} .pay input:checked+span{font-weight:700} #prod{background:#e8f5e9;padding:12px;border-radius:10px;margin-bottom:10px}</style></head>
+<body><div class="card">
+<h2>🛒 XEVENZO Order</h2><p id="prod">Loading...</p>
+<input id="name" placeholder="പേര് *">
+<input id="phone" placeholder="ഫോൺ നമ്പർ *" inputmode="numeric">
+<textarea id="address" placeholder="പൂർണ്ണ വിലാസം *"></textarea>
+<input id="pincode" placeholder="PIN Code *" inputmode="numeric">
+<input id="city" placeholder="നഗരം">
+<label>എണ്ണം</label><select id="qty"><option>1</option><option>2</option><option>3</option></select>
+<div class="pay">
+<label><input type="radio" name="pay" value="COD" checked><span> 💵 COD</span></label>
+<label><input type="radio" name="pay" value="UPI" checked><span> 📱 UPI</span></label>
+</div>
+<button onclick="submitOrder()">✅ Order Confirm ചെയ്യൂ</button>
+<p id="msg" style="text-align:center"></p>
+</div>
+<script>
+const params=new URLSearchParams(location.search);
+const pid=params.get('p')||'XEV-104';
+document.getElementById('prod').innerHTML='Product: <b>'+pid+'</b> - WhatsApp-ൽ വിവരം വരും';
+// Saved address auto-fill
+try{const s=JSON.parse(localStorage.getItem('xevenzo_addr')||'{}'); if(s.name) document.getElementById('name').value=s.name; if(s.phone) document.getElementById('phone').value=s.phone; if(s.address) document.getElementById('address').value=s.address; if(s.pincode) document.getElementById('pincode').value=s.pincode; if(s.city) document.getElementById('city').value=s.city;}catch(e){}
+async function submitOrder(){
+ const data={product:pid,name:document.getElementById('name').value.trim(),phone:document.getElementById('phone').value.trim(),address:document.getElementById('address').value.trim(),pincode:document.getElementById('pincode').value.trim(),city:document.getElementById('city').value.trim(),qty:document.getElementById('qty').value,pay:document.querySelector('input[name=pay]:checked').value};
+ if(!data.name||!data.phone||!data.address||!data.pincode){document.getElementById('msg').innerText='❌ എല്ലാം Fill ചെയ്യൂ';return}
+ localStorage.setItem('xevenzo_addr',JSON.stringify(data));
+ document.getElementById('msg').innerText='⏳ അയക്കുന്നു...';
+ try{
+  const r=await fetch('https://xevenzo-backend.onrender.com/api/order-form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const j=await r.json();
+  if(j.ok){document.getElementById('msg').innerHTML='✅ ഓർഡർ കിട്ടി! <b>'+j.orderId+'</b><br>WhatsApp-ൽ QR / വിവരം വരും. <a href="https://wa.me/916238985160?text='+encodeURIComponent('ORDER '+j.orderId)+'">WhatsApp തുറക്കൂ</a>'}
+  else document.getElementById('msg').innerText='❌ '+ (j.error||'Error');
+ }catch(e){document.getElementById('msg').innerText='❌ Server ഓഫ് ആണ്, പിന്നെ ശ്രമിക്കൂ'}
+}
+</script></body></html>
