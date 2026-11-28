@@ -1,15 +1,8 @@
 node_modules/
-<<<<<<< HEAD
-.env
 auth_info_baileys/
-media_in/
-*.mp4
+.npm/
+.bash_history
+.gitconfig
+.cache/
 *.log
-*.before_phase*
-patch_*.js
-backup_sigs.json
-uploads/
-orders.json
-=======
-auth_info_baileys/
->>>>>>> 49dfe74 (Xevenzo AI Bot - Initial Commit)
+.env
