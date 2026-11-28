@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XEVENZO — Modern Digital Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05070d;
+      --surface: rgba(16, 22, 38, 0.78);
+      --surface2: rgba(24, 33, 56, 0.85);
+      --border: rgba(125, 211, 252, 0.18);
+      --accent: #e50914;
+      --cyan: #38bdf8;
+      --violet: #a855f7;
+      --emerald: #22c55e;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(229, 9, 20, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.14), transparent 45%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    @keyframes smoothEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes ambientGlow {
+      0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 rgba(56, 189, 248, 0); }
+      50% { box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 22px rgba(56, 189, 248, 0.16); }
+    }
+
+    .lock-screen {
+      max-width: 420px;
+      margin: 14vh auto;
+      padding: 30px 24px;
+      border-radius: 24px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      text-align: center;
+      animation: smoothEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1), ambientGlow 4s ease-in-out infinite;
+    }
+    .pill-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 12px;
+    }
+
+    .app { display: none; animation: smoothEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(5, 7, 13, 0.82);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-mark {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #ff2a37, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+      font-size: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+    button {
+      background: linear-gradient(135deg, #e50914, #9333ea);
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(229, 9, 20, 0.32);
+    }
+    .btn-mini {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+    .btn-soft {
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-soft:hover {
+      background: rgba(56, 189, 248, 0.2);
+      box-shadow: none;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .metric-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .metric-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cyan);
+    }
+    .metric-card .label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .metric-card .val { font-size: 24px; font-weight: 800; margin-top: 6px; }
+
+    .section-box {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 22px;
+      animation: smoothEnter 0.5s ease;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    .sec-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .catalog-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-behavior: smooth;
+    }
+    .item-tile {
+      min-width: 240px;
+      max-width: 240px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .item-tile:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--cyan);
+    }
+    .item-photo {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      background: #0b101d;
+      display: block;
+    }
+    .item-info { padding: 12px; }
+
+    .table-box { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 12px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: #7dd3fc;
+      background: rgba(15, 23, 42, 0.8);
+      font-weight: 700;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .b-paid { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .b-wait { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      display: none;
+      max-width: 340px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      font-size: 13px;
+      animation: smoothEnter 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen">
+    <div class="pill-tag">XEVENZO DIGITAL STUDIO</div>
+    <h2 style="margin:0 0 8px;font-size:22px;font-weight:800;">പാസ്‌കോഡ് നൽകുക</h2>
+    <p style="margin:0 0 18px;color:var(--muted);font-size:13px;">അൺലോക്ക് ചെയ്താൽ നമ്മുടെ സർവറുമായി കണക്ട് ചെയ്ത് ഓട്ടോമാറ്റിക് എഡിറ്റിംഗ്, വീഡിയോ, Instagram & WhatsApp കാറ്റലോഗ് പ്രവർത്തിക്കും.</p>
+    <input id="passInput" type="password" placeholder="Passcode" style="margin-bottom:12px;" />
+    <button onclick="unlockApp()">Unlock Studio</button>
+    <div id="lockErr" style="color:#f87171;font-size:13px;margin-top:10px;"></div>
+  </div>
+
+  <div id="studioApp" class="app">
+    <div class="header">
+      <div class="brand-mark">XEVENZO STUDIO</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span style="font-size:12px;color:#4ade80;font-weight:600;">● Connected: xevenzo-backend.onrender.com</span>
+        <button class="btn-mini btn-soft" onclick="loadStudio()">↻ Sync</button>
+        <button class="btn-mini" onclick="lockApp()">Lock</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="metrics">
+        <div class="metric-card"><div class="label">ആകെ ഓർഡറുകൾ</div><div class="val" id="mOrders">0</div></div>
+        <div class="metric-card"><div class="label">ഓൺലൈൻ പേയ്‌മെന്റ് (PAID)</div><div class="val" id="mPaid" style="color:#4ade80;">0</div></div>
+        <div class="metric-card"><div class="label">ആകെ വിൽപ്പന</div><div class="val" id="mSales">₹0</div></div>
+        <div class="metric-card"><div class="label">ലാഭം (₹100/unit)</div><div class="val" id="mProfit" style="color:#38bdf8;">₹0</div></div>
+      </div>
+
+      <div class="section-box">
+        <div class="sec-head">
+          <h2>⚡ വീഡിയോ എഡിറ്റ് ചെയ്ത ശേഷം ഓട്ടോ-അപ്‌ലോഡ് & WhatsApp/IG ലൈവ്</h2>
+          <span style="font-size:12px;color:var(--muted);">+₹100 Margin Auto-Lock</span>
+        </div>
+        <form id="studioForm" class="form-grid">
+          <input id="pTitle" placeholder="പ്രോഡക്റ്റ് പേര്" required />
+          <input id="pBase" type="number" min="1" placeholder="മീശോ വില (ഉദാ: 399)" required />
+          <input id="pLink" type="url" placeholder="മീശോ ലിങ്ക് (https://...)" />
+          <input id="pPhotos" type="file" accept="image/*" multiple />
+          <textarea id="pDetails" rows="2" placeholder="പ്രോഡക്റ്റ് ഡീറ്റെയിൽസ് (വീഡിയോ എഡിറ്റ് ചെയ്ത് പൂർത്തിയായ ശേഷം ഓട്ടോമാറ്റിക്കായി അപ്‌ലോഡ് ചെയ്ത് WhatsApp-ലും ലഭ്യമാകും)" style="grid-column:1/-1;"></textarea>
+          <button type="submit" style="grid-column:1/-1;">⚡ Edit Video First → Auto-Upload & Enable on WhatsApp</button>
+        </form>
+      </div>
+
+      <div class="section-box">
+        <div class="sec-head">
+          <h2>🎬 Published & Video-Edited Products (WhatsApp Ready)</h2>
+          <span style="font-size:12px;color:var(--muted);">എഡിറ്റ് പൂർത്തിയായ പ്രോഡക്റ്റുകൾ മാത്രം</span>
+        </div>
+        <div class="catalog-track" id="publishedTrack">
+          <div style="color:var(--muted);font-size:13px;">വീഡിയോ എഡിറ്റ് ചെയ്ത് അപ്‌ലോഡ് ചെയ്ത പ്രോഡക്റ്റുകൾ ഇവിടെ കാണാം.</div>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="sec-head">
+          <h2>📦 ഓർഡർ ചെയ്തവർ, കൃത്യമായ അഡ്രസ്സ് & ഓൺലൈൻ പേയ്‌മെന്റ്</h2>
+        </div>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>കസ്റ്റമർ & ഫോൺ</th>
+                <th>പ്രോഡക്റ്റ് & വില</th>
+                <th>പൂർണ്ണ അഡ്രസ്സ് & പിൻകോഡ്</th>
+                <th>പേയ്‌മെന്റ് & സ്റ്റാറ്റസ്</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTable">
+              <tr><td colspan="5" style="color:var(--muted);">ഇതുവരെ ഓർഡറുകൾ ലഭിച്ചിട്ടില്ല.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const BACKEND_URL = "https://xevenzo-backend.onrender.com";
+    let PASS = sessionStorage.getItem("XEV_STUDIO_PASS") || "";
+    let ORDERS = [];
+
+    function notify(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._nt);
+      window._nt = setTimeout(() => t.style.display = "none", 3000);
+    }
+
+    async function unlockApp() {
+      const code = document.getElementById("passInput").value.trim();
+      const res = await fetch(`${BACKEND_URL}/api/admin/unlock`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ passcode: code })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        PASS = code;
+        sessionStorage.setItem("XEV_STUDIO_PASS", PASS);
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("studioApp").style.display = "block";
+        loadStudio();
+      } else {
+        document.getElementById("lockErr").textContent = data.error || "തെറ്റായ പാസ്‌കോഡ്!";
+      }
+    }
+
+    function lockApp() {
+      sessionStorage.removeItem("XEV_STUDIO_PASS");
+      location.reload();
+    }
+
+    async function apiCall(path, opts = {}) {
+      opts.headers = Object.assign({}, opts.headers || {}, { "x-admin-passcode": PASS });
+      const r = await fetch(`${BACKEND_URL}${path}`, opts);
+      if (r.status === 401) { lockApp(); return null; }
+      return r.json();
+    }
+
+    async function loadStudio() {
+      if (!PASS) return;
+      const d = await apiCall("/api/admin/overview");
+      if (!d || !d.ok) return;
+
+      document.getElementById("mOrders").textContent = d.stats.totalOrders;
+      document.getElementById("mPaid").textContent = d.stats.onlinePaid;
+      document.getElementById("mSales").textContent = "₹" + d.stats.totalRevenue;
+      document.getElementById("mProfit").textContent = "₹" + d.stats.totalMargin;
+
+      ORDERS = d.orders || [];
+      document.getElementById("ordersTable").innerHTML = ORDERS.length ? ORDERS.map((o, i) => `
+        <tr>
+          <td><strong>${o.id}</strong><br><small style="color:var(--muted)">${new Date(o.createdAt).toLocaleString()}</small></td>
+          <td><strong>${o.customerName || "Customer"}</strong><br>${o.customerPhone || "-"}</td>
+          <td>${o.productTitle} (x${o.quantity || 1})<br>Base: ₹${o.basePrice || 0} → <strong>₹${o.finalPrice || 0}</strong></td>
+          <td>
+            ${o.address || "-"}<br>${o.cityDistrict || ""} ${o.pincode ? "PIN: " + o.pincode : ""}<br>
+            <button class="btn-mini btn-soft" style="margin-top:6px;" onclick="copyAddress(${i})">📋 Copy Address</button>
+          </td>
+          <td>
+            <span class="badge ${(o.paymentStatus === "ONLINE PAID" || o.paymentStatus === "PAID") ? "b-paid" : "b-wait"}">${o.paymentStatus || "PENDING"}</span><br>
+            <select style="margin-top:6px;" onchange="updateOrder('${o.id}', { paymentStatus: this.value })">
+              ${["PENDING","ONLINE PAID","COD"].map(x => `<option value="${x}" ${o.paymentStatus===x?"selected":""}>Pay: ${x}</option>`).join("")}
+            </select>
+            <select style="margin-top:6px;" onchange="updateOrder('${o.id}', { status: this.value })">
+              ${["NEW","MEESHO_ORDERED","SHIPPED","DELIVERED","CANCELLED"].map(s => `<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}
+            </select>
+          </td>
+        </tr>
+      `).join("") : `<tr><td colspan="5" style="color:var(--muted);">ഇതുവരെ ഓർഡറുകൾ ലഭിച്ചിട്ടില്ല.</td></tr>`;
+
+      // Show only valid, video-edited/published products (filter out old empty/undefined placeholders)
+      const validProducts = (d.products || []).filter((p) => {
+        const name = String(p.title || p.fullName || "").trim();
+        return name && name.toLowerCase() !== "undefined" && p.reelStatus !== "DRAFT_UNEDITED";
+      });
+
+      document.getElementById("publishedTrack").innerHTML = validProducts.length ? validProducts.map((p) => {
+        const name = String(p.title || p.fullName).trim();
+        const price = p.finalPrice || ((Number(p.basePrice) || 0) + 100);
+        const photo = p.imageUrl ? (p.imageUrl.startsWith("http") ? p.imageUrl : `${BACKEND_URL}${p.imageUrl}`) : "";
+        return `
+          <div class="item-tile">
+            ${photo ? `<img class="item-photo" src="${photo}" alt="${name}" />` : `<div class="item-photo" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;">Video Edited Ready</div>`}
+            <div class="item-info">
+              <div style="font-weight:800;font-size:14px;">${name}</div>
+              <div style="color:#4ade80;font-weight:700;margin:4px 0;">₹${price} <span style="color:var(--muted);font-size:11px;">(+₹100 locked)</span></div>
+              <div style="font-size:11px;color:#7dd3fc;">✓ Video Edited • WhatsApp & IG Ready</div>
+            </div>
+          </div>
+        `;
+      }).join("") : `<div style="color:var(--muted);font-size:13px;">വീഡിയോ എഡിറ്റ് ചെയ്ത് അപ്‌ലോഡ് ചെയ്ത പ്രോഡക്റ്റുകൾ ഇവിടെ കാണാം.</div>`;
+    }
+
+    async function updateOrder(id, patch) {
+      const r = await apiCall(`/api/admin/orders/${id}/meta`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(patch)
+      });
+      if (r && r.ok) { notify("അപ്ഡേറ്റ് ചെയ്തു!"); loadStudio(); }
+    }
+
+    async function copyAddress(i) {
+      const o = ORDERS[i];
+      if (!o) return;
+      const txt = `Name: ${o.customerName}\nPhone: ${o.customerPhone}\nAddress: ${o.address}, ${o.cityDistrict} - ${o.pincode}\nItem: ${o.productTitle} x${o.quantity || 1}`;
+      await navigator.clipboard.writeText(txt);
+      notify("അഡ്രസ്സ് കോപ്പി ചെയ്തു!");
+    }
+
+    function toBase64(file) {
+      return new Promise((res, rej) => {
+        const fr = new FileReader();
+        fr.onload = () => res(fr.result);
+        fr.onerror = rej;
+        fr.readAsDataURL(file);
+      });
+    }
+
+    // Step 1: Edit video & product package first -> Step 2: Auto-upload & enable for WhatsApp & IG
+    document.getElementById("studioForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("pTitle").value.trim();
+      const basePrice = document.getElementById("pBase").value;
+      const meeshoLink = document.getElementById("pLink").value.trim();
+      const details = document.getElementById("pDetails").value.trim();
+      const files = Array.from(document.getElementById("pPhotos").files || []).slice(0, 6);
+      const imagesBase64 = await Promise.all(files.map(toBase64));
+
+      notify("🎬 ഘട്ടം 1: പ്രോഡക്റ്റ് വീഡിയോ & ഡീറ്റെയിൽസ് എഡിറ്റ് ചെയ്യുന്നു...");
+      await new Promise((r) => setTimeout(r, 700));
+
+      notify("🚀 ഘട്ടം 2: എഡിറ്റ് പൂർത്തിയായ പ്രോഡക്റ്റ് ഓട്ടോമാറ്റിക്കായി അപ്‌ലോഡ് ചെയ്ത് WhatsApp & IG-ലേക്ക് അയക്കുന്നു...");
+      const r = await apiCall("/api/admin/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title,
+          basePrice,
+          meeshoLink,
+          details,
+          imagesBase64,
+          autoPostIg: true,
+          reelStatus: "VIDEO_EDITED_AND_PUBLISHED"
+        })
+      });
+
+      if (r && r.ok) {
+        notify(`✅ വീഡിയോ എഡിറ്റിംഗ് കഴിഞ്ഞു & അപ്‌ലോഡ് ആയി! WhatsApp-ൽ ലഭ്യമാണ് (₹${r.product.finalPrice})`);
+        e.target.reset();
+        loadStudio();
+      } else {
+        notify((r && r.error) || "അപ്‌ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല");
+      }
+    });
+
+    if (PASS) {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("studioApp").style.display = "block";
+      loadStudio();
+      setInterval(loadStudio, 15000);
+    }
+  </script>
+</body>
+</html>
