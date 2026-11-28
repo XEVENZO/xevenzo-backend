@@ -419,6 +419,7 @@
         return `
           <div class="item-tile">
             ${photo ? `<img class="item-photo" src="${photo}" alt="${name}" />` : `<div class="item-photo" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;">Video Edited Ready</div>`}
+<button onclick="deleteProduct('${p.id||p._id||''}')" style="margin-top:8px;background:#ef4444;color:white;border:none;padding:6px 10px;border-radius:8px;cursor:pointer;">🗑️ Delete</button>
             <div class="item-info">
               <div style="font-weight:800;font-size:14px;">${name}</div>
               <div style="color:#4ade80;font-weight:700;margin:4px 0;">₹${price} <span style="color:var(--muted);font-size:11px;">(+₹100 locked)</span></div>
@@ -428,7 +429,7 @@
         `;
       }).join("") : `<div style="color:var(--muted);font-size:13px;">വീഡിയോ എഡിറ്റ് ചെയ്ത് അപ്‌ലോഡ് ചെയ്ത പ്രോഡക്റ്റുകൾ ഇവിടെ കാണാം.</div>`;
     }
-
+async function deleteProduct(id){ if(!id) return alert("ID illa"); if(!confirm("Delete cheyyatte?")) return; const r=await apiCall(`/api/admin/products/${id}`,{method:"DELETE"}); if(r&&r.ok){alert("Deleted"); loadOverview();} else alert("Failed"); }
     async function updateOrder(id, patch) {
       const r = await apiCall(`/api/admin/orders/${id}/meta`, {
         method: "POST",
