@@ -4,6 +4,7 @@ const { execFile } = require("child_process");
 const express = require("express");
 const { loadOrders, updateOrderMeta } = require("./order_store");
 const { readLeads } = require("./meesho_order_flow");
+const { getHealth } = require("./xev_business_manager");
 const { calcPricing, nextProductNumber } = require("./xev_campaign_engine");
 
 const router = express.Router();
@@ -50,6 +51,7 @@ router.post("/api/admin/unlock", (req, res) => {
   return res.status(401).json({ ok: false, error: "തെറ്റായ പാസ്‌വേഡ്!" });
 });
 
+router.get("/api/admin/health", checkPasscode, (_req,res)=>{ res.json(getHealth()); });
 router.get("/api/admin/overview", checkPasscode, (_req, res) => {
   const orders = loadOrders();
   const products = readCatalog();
@@ -82,7 +84,7 @@ router.post("/api/admin/products", checkPasscode, (req, res) => {
         const extMatch = b64.match(/^data:image\/([a-zA-Z0-9+]+);base64,/);
         const ext = (extMatch && extMatch[1] ? extMatch[1].replace("jpeg", "jpg") : "png").toLowerCase();
         const raw = b64.split(",")[1];
-        const safeName = `prod-${Date.now()}-${i}.${ext}`;
+        const safeName = `<div id="XEV-AI-MANAGER" style="background:#111827;color:#fff;padding:16px;border-radius:14px;margin:14px 0;border:2px solid #f59e0b"><b>🧠 XEVENZO AI MANAGER</b> <span id="xev-health-status">Checking...</span><div id="xev-health-list" style="margin-top:8px;font-size:14px;line-height:1.6"></div><div id="xev-health-tip" style="margin-top:8px;opacity:.9"></div></div><script>fetch(location.pathname.replace("/admin","/api/admin/health")+"?passcode=xevenzo2025").then(r=>r.json()).then(d=>{document.getElementById("xev-health-status").textContent=d.status;document.getElementById("xev-health-list").innerHTML=(d.issues||[]).map(i=>"🔴 "+i.msg+"<br><small>Fix: "+i.fix+"</small>").join("<br>")||"🟢 എല്ലാം OK";document.getElementById("xev-health-tip").textContent="💡 "+d.dailyTip;}).catch(e=>{document.getElementById("xev-health-status").textContent="OFFLINE"})</script>prod-${Date.now()}-${i}.${ext}`;
         fs.writeFileSync(path.join(UPLOADS_DIR, safeName), Buffer.from(raw, "base64"));
         savedImages.push(`/uploads/${safeName}`);
       }
