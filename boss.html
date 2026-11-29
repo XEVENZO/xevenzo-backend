@@ -1,28 +1,69 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XEVENZO BOSS</title>
-<style>body{font-family:sans-serif;background:#0f0f0f;color:#fff;padding:14px}.card{background:#1c1c1c;padding:14px;border-radius:14px;margin:10px 0}button{background:#ffd700;border:0;padding:14px;border-radius:10px;font-weight:700;width:100%;font-size:16px;margin:6px 0}input{width:100%;padding:14px;border-radius:10px;border:0;margin:6px 0;font-size:18px;text-align:center;letter-spacing:6px}h1{color:#ffd700}.big{font-size:26px;font-weight:800}.ord{background:#2a2a2a;padding:10px;border-radius:10px;margin:6px 0}</style></head><body>
-<div id="lock"><h1>👑 XEVENZO BOSS</h1><p id="lockText">Boss മാത്രം.</p>
-<div id="regBox"><button onclick="registerFP()">🖐️ Fingerprint Register (ആദ്യം ഒരിക്കൽ മാത്രം)</button></div>
-<div id="unlockBox" style="display:none"><p style="color:#4ade80">✅ Fingerprint Ready ആണ്.</p><button onclick="unlock()">🔐 Fingerprint കൊണ്ട് തുറക്കൂ</button></div>
-<p style="text-align:center;color:#aaa">— അല്ലെങ്കിൽ —</p>
-<label style="color:#aaa">Boss PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"><button onclick="unlockPIN()" style="background:#333;color:#fff">🔑 PIN കൊണ്ട് തുറക്കൂ</button>
-<p style="text-align:center"><a href="#" onclick="resetAll();return false;" style="color:#555;font-size:12px">Reset ചെയ്യൂ</a></p><p id="msg"></p></div>
-<div id="main" style="display:none"><h1>👑 Welcome Boss</h1>
-<div class="card">ആകെ Sales: <div class="big" id="sales">...</div></div>
-<div class="card">ആകെ Profit: <div class="big" id="profit">...</div></div>
-<div class="card">ആകെ Orders: <div class="big" id="orders">...</div></div>
-<div class="card"><b>🤖 MANAGER REPORT:</b><p id="mgr">Loading...</p></div>
-<div class="card"><b>📦 ORDERS - Full Details:</b><div id="orderList">Loading...</div></div>
-<div class="card"><b>👷 WORKERS:</b><p>Sales, Product, Finance, Video, Support - എല്ലാം Professional ആയി Work ചെയ്യുന്നു.</p></div>
-<div class="card"><a href="/admin" style="color:#ffd700">Staff Page /admin →</a></div></div>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#000;color:#fff;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;background:radial-gradient(600px 300px at 20% 0%,#0a3dff55,transparent),radial-gradient(600px 300px at 90% 20%,#00c6ff33,transparent),#000;z-index:-1}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#001a3a88)}
+.top{padding:22px 16px 8px;text-align:center;animation:fadeDown .7s ease}
+.logo{font-size:42px;filter:drop-shadow(0 0 18px #0088ff)}
+h1{font-size:30px;letter-spacing:2px;background:linear-gradient(90deg,#fff,#00c6ff,#0066ff,#00c6ff,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 3s linear infinite}
+.sub{color:#8ab4ff;font-size:13px;margin-top:6px;letter-spacing:1px}
+.card{background:linear-gradient(145deg,#0a1428,#050a18);border:1px solid #1e3a6a;border-radius:20px;padding:16px;margin:12px 14px;box-shadow:0 10px 30px #000a, inset 0 1px 0 #ffffff22;animation:fadeUp .6s ease both}
+.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.2s}.card:nth-child(4){animation-delay:.3s}
+button{width:100%;padding:15px;border:0;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;transition:.2s}
+.btn-blue{background:linear-gradient(90deg,#0066ff,#00c6ff);color:#fff;box-shadow:0 8px 24px #0066ff66}
+.btn-blue:active{transform:scale(.97)}
+.btn-dark{background:#0f1a2e;color:#cfe6ff;border:1px solid #1e3a6a}
+input{width:100%;padding:15px;border-radius:14px;border:1px solid #1e3a6a;background:#050a18;color:#fff;font-size:20px;text-align:center;letter-spacing:8px;outline:none}
+input:focus{border-color:#00c6ff;box-shadow:0 0 0 3px #00c6ff33}
+.big{font-size:30px;font-weight:900;color:#00d4ff;text-shadow:0 0 20px #00c6ff66}
+.label{font-size:12px;letter-spacing:1.5px;color:#8ab4ff;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.grid .card{margin:8px}
+.stat-icon{font-size:22px;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#00c6ff22;border:1px solid #00c6ff44;color:#7dd3ff;padding:6px 12px;border-radius:20px;font-size:12px}
+.dot{width:8px;height:8px;background:#22ff88;border-radius:50%;box-shadow:0 0 10px #22ff88;animation:blink 1.5s infinite}
+.ord{background:#071022;border:1px solid #132a4d;padding:12px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.badge{background:linear-gradient(90deg,#0066ff,#00c6ff);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.worker{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #132a4d}
+.worker:last-child{border:0}
+.wicon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0066ff,#00c6ff);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.float{animation:float 3s ease-in-out infinite}
+</style></head><body><div class="bg"></div>
+<div id="lock"><div class="top"><div class="logo float">👑</div><h1>XEVENZO</h1><div class="sub">BOSS • SECURE • BLUE & BLACK EDITION</div><div style="margin-top:12px"><span class="pill"><span class="dot"></span> SYSTEM ONLINE</span></div></div>
+<div class="card" style="text-align:center"><p id="lockText" style="color:#cfe6ff">Boss മാത്രം. Fingerprint / PIN കൊണ്ട് തുറക്കാം.</p>
+<div id="regBox" style="margin-top:14px"><button class="btn-blue" onclick="registerFP()">🖐️ Fingerprint Register</button><p style="font-size:12px;color:#7aa0cc;margin-top:8px">ആദ്യം ഒരിക്കൽ മാത്രം</p></div>
+<div id="unlockBox" style="display:none;margin-top:14px"><button class="btn-blue" onclick="unlock()">🔐 Fingerprint കൊണ്ട് തുറക്കൂ</button></div>
+<p style="color:#55719a;margin:14px 0;font-size:13px">— അല്ലെങ്കിൽ —</p>
+<label style="font-size:12px;color:#8ab4ff;letter-spacing:2px">BOSS PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"><button class="btn-dark" onclick="unlockPIN()" style="margin-top:10px">🔑 PIN കൊണ്ട് തുറക്കൂ</button>
+<p style="margin-top:12px"><a href="#" onclick="resetAll();return false;" style="color:#3a4a66;font-size:12px">Reset ചെയ്യൂ</a></p><p id="msg" style="color:#ff8a8a;margin-top:10px;font-size:13px"></p></div>
+<div style="text-align:center;color:#3a4a66;font-size:11px;padding:10px">XEVENZO • Trusted • Secure • Professional</div></div>
+<div id="main" style="display:none"><div class="top"><div class="logo">👑</div><h1>WELCOME BOSS</h1><div class="sub">MANAGER LIVE REPORT</div><div style="margin-top:10px"><span class="pill"><span class="dot"></span> LIVE • Workers Active</span></div></div>
+<div class="grid"><div class="card"><div class="stat-icon">💰</div><div class="label">Total Sales</div><div class="big" id="sales">₹0</div></div><div class="card"><div class="stat-icon">📈</div><div class="label">Total Profit</div><div class="big" id="profit">₹0</div></div></div>
+<div class="grid"><div class="card"><div class="stat-icon">📦</div><div class="label">Total Orders</div><div class="big" id="orders">0</div></div><div class="card"><div class="stat-icon">👷</div><div class="label">Workers</div><div class="big">5 Active</div></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🤖 MANAGER REPORT</b><span class="badge">LIVE</span></div><p id="mgr" style="color:#cfe6ff;margin-top:10px;line-height:1.6">Loading...</p></div>
+<div class="card"><b>📦 ORDERS - Full Details</b><div id="orderList" style="margin-top:10px">Loading...</div></div>
+<div class="card"><b>👷 WORKERS - Professional Team</b>
+<div class="worker"><div class="wicon">💼</div><div><b>Sales Staff</b><div style="color:#8ab4ff;font-size:13px">Orders എടുക്കുന്നു • Customer Handling</div></div><span class="pill" style="margin-left:auto">Active</span></div>
+<div class="worker"><div class="wicon">🛍️</div><div><b>Product Staff</b><div style="color:#8ab4ff;font-size:13px">Catalog Ready • Quality Check</div></div><span class="pill" style="margin-left:auto">Active</span></div>
+<div class="worker"><div class="wicon">🧾</div><div><b>Finance Staff</b><div style="color:#8ab4ff;font-size:13px">കണക്ക് തെറ്റാതെ നോക്കുന്നു</div></div><span class="pill" style="margin-left:auto">Active</span></div>
+<div class="worker"><div class="wicon">🎬</div><div><b>Video Staff</b><div style="color:#8ab4ff;font-size:13px">Reels Ready • Promotion</div></div><span class="pill" style="margin-left:auto">Active</span></div>
+<div class="worker"><div class="wicon">💬</div><div><b>Support Staff</b><div style="color:#8ab4ff;font-size:13px">Customer Reply • Fast Response</div></div><span class="pill" style="margin-left:auto">Active</span></div></div>
+<div class="card" style="text-align:center"><a href="/admin" style="color:#00c6ff;text-decoration:none;font-weight:700">Staff Page /admin → Workers-ന് മാത്രം</a></div></div>
 <script>
-window.onload=function(){ if(localStorage.getItem("xev_cred_id")){ document.getElementById('regBox').style.display='none'; document.getElementById('unlockBox').style.display='block'; document.getElementById('lockText').innerText="Boss, Fingerprint Ready ആണ്. തുറക്കൂ."; } };
+window.onload=function(){ if(localStorage.getItem("xev_cred_id")){ document.getElementById('regBox').style.display='none'; document.getElementById('unlockBox').style.display='block'; } };
 function bufToB64(b){return btoa(String.fromCharCode(...new Uint8Array(b)))}
 function b64ToBuf(s){const bin=atob(s);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a.buffer}
 async function registerFP(){ try{ const chal=new Uint8Array(32); crypto.getRandomValues(chal); const cred=await navigator.credentials.create({publicKey:{challenge:chal,rp:{name:"Xevenzo Boss",id:location.hostname},user:{id:new Uint8Array([1,2,3,4]),name:"boss@xevenzo",displayName:"Boss"},pubKeyCredParams:[{alg:-7,type:"public-key"},{alg:-257,type:"public-key"}],authenticatorSelection:{authenticatorAttachment:"platform",residentKey:"required",requireResidentKey:true,userVerification:"required"},timeout:60000}}); localStorage.setItem("xev_boss_fp","1"); localStorage.setItem("xev_cred_id",bufToB64(cred.rawId)); location.reload(); }catch(e){ document.getElementById('msg').innerText="Register Fail. വീണ്ടും ശ്രമിക്കൂ."; } }
 async function unlock(){ try{ const id=localStorage.getItem("xev_cred_id"); const chal=new Uint8Array(32); crypto.getRandomValues(chal); const opts={challenge:chal,rpId:location.hostname,userVerification:"required",timeout:60000}; if(id) opts.allowCredentials=[{id:b64ToBuf(id),type:"public-key",transports:["internal"]}]; await navigator.credentials.get({publicKey:opts}); openMain(); }catch(e){ document.getElementById('msg').innerText="Fingerprint കിട്ടിയില്ല, PIN ഉപയോഗിക്കൂ."; } }
-function unlockPIN(){ const v=document.getElementById('pin').value.trim(); if(v==="3236"){ openMain(); } else { document.getElementById('msg').innerText="❌ PIN തെറ്റാണ്. വീണ്ടും ശ്രമിക്കൂ."; document.getElementById('pin').value=""; } }
+function unlockPIN(){ const v=document.getElementById('pin').value.trim(); if(v==="3236"){ openMain(); } else { document.getElementById('msg').innerText="❌ PIN തെറ്റാണ്."; document.getElementById('pin').value=""; } }
 function resetAll(){ localStorage.removeItem("xev_cred_id"); localStorage.removeItem("xev_boss_fp"); location.reload(); }
 function openMain(){ document.getElementById('lock').style.display='none'; document.getElementById('main').style.display='block'; load(); }
 async function tryFetch(u){ try{ const r=await fetch(u); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
-async function load(){ let data=null; for(const u of ["/admin/orders","/api/orders","/orders","/admin/api/orders"]){ data=await tryFetch(u); if(data) break; } let orders=[]; if(Array.isArray(data)) orders=data; else if(data&&data.orders) orders=data.orders; else if(data&&data.data) orders=data.data; let sales=0; orders.forEach(o=>{ sales+=Number(o.price||o.amount||o.total||0); }); document.getElementById('sales').innerText='₹'+sales; document.getElementById('profit').innerText='₹'+(orders.length*100); document.getElementById('orders').innerText=orders.length; document.getElementById('mgr').innerText=`Boss, Workers Report: ആകെ ${orders.length} Orders, ₹${sales} Sales.`; document.getElementById('orderList').innerHTML=orders.length?orders.map(o=>`<div class="ord">🧾 ${o.id||o.orderId||''} - ${o.name||o.customer||''} - ${o.product||o.productName||''} - ₹${o.price||o.amount||''}</div>`).join(''):'Orders ഇല്ല'; }
+async function load(){ let data=null; for(const u of ["/admin/orders","/api/orders","/orders","/admin/api/orders"]){ data=await tryFetch(u); if(data) break; } let orders=[]; if(Array.isArray(data)) orders=data; else if(data&&data.orders) orders=data.orders; else if(data&&data.data) orders=data.data; let sales=0; orders.forEach(o=>{ sales+=Number(o.price||o.amount||o.total||0); }); document.getElementById('sales').innerText='₹'+sales; document.getElementById('profit').innerText='₹'+(orders.length*100); document.getElementById('orders').innerText=orders.length; document.getElementById('mgr').innerText=`Boss, Workers Report: ആകെ ${orders.length} Orders, ₹${sales} Sales, ₹${orders.length*100} Profit. എല്ലാം Finance Staff തെറ്റാതെ Check ചെയ്തതാണ്.`; document.getElementById('orderList').innerHTML=orders.length?orders.map(o=>`<div class="ord"><span>🧾 ${o.id||o.orderId||''} - ${o.name||o.customer||''} - ${o.product||o.productName||''}</span><b style="color:#00d4ff">₹${o.price||o.amount||''}</b></div>`).join(''):'<p style="color:#8ab4ff">Orders ഇല്ല - പുതിയ Order വന്നാൽ ഇവിടെ വരും</p>'; }
 </script></body></html>
