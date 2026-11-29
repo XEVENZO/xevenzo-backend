@@ -1,5 +1,4 @@
 {
-<<<<<<< HEAD
   "name": "xevenzo-cloud",
   "version": "1.0.0",
   "main": "index.js",
@@ -15,13 +14,12 @@
     "node-cache": "^5.1.2",
     "pino": "^10.4.0",
     "qrcode": "^1.5.4",
-=======
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
     "@whiskeysockets/baileys": "^7.0.0-rc14",
     "node-cache": "^5.1.2",
     "pino": "^10.4.0",
->>>>>>> 49dfe74 (Xevenzo AI Bot - Initial Commit)
+49dfe74 (Xevenzo AI Bot - Initial Commit)
     "qrcode-terminal": "^0.12.0"
   }
 }
