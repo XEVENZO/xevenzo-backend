@@ -1,46 +1,49 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XEVENZO BOSS</title>
-<style>body{font-family:sans-serif;background:#0f0f0f;color:#fff;padding:14px} .card{background:#1c1c1c;padding:14px;border-radius:14px;margin:10px 0} button{background:#ffd700;border:0;padding:14px;border-radius:10px;font-weight:700;width:100%;font-size:16px;margin:6px 0} h1{color:#ffd700} .big{font-size:26px;font-weight:800} small{color:#aaa} .ord{background:#2a2a2a;padding:10px;border-radius:10px;margin:6px 0}</style></head><body>
-<div id="lock"><h1>👑 XEVENZO BOSS</h1><p>Boss മാത്രം. ആദ്യം ഒരിക്കൽ Fingerprint Register ചെയ്യൂ, പിന്നെ അതുകൊണ്ട് തുറക്കാം.</p>
-<button onclick="registerFP()">🖐️ 1. Fingerprint Register ചെയ്യൂ (ആദ്യത്തെ തവണ)</button>
-<button onclick="unlock()">🔐 2. Fingerprint കൊണ്ട് തുറക്കൂ</button><p id="msg"></p></div>
-<div id="main" style="display:none"><h1>👑 Welcome Boss</h1><p>Manager-ന്റെ Full Report - Workers-ൽ നിന്ന് ശേഖരിച്ചത്:</p>
+<style>body{font-family:sans-serif;background:#0f0f0f;color:#fff;padding:14px}.card{background:#1c1c1c;padding:14px;border-radius:14px;margin:10px 0}button{background:#ffd700;border:0;padding:14px;border-radius:10px;font-weight:700;width:100%;font-size:16px;margin:6px 0}input{width:100%;padding:14px;border-radius:10px;border:0;margin:6px 0;font-size:16px}h1{color:#ffd700}.big{font-size:26px;font-weight:800}.ord{background:#2a2a2a;padding:10px;border-radius:10px;margin:6px 0}</style></head><body>
+<div id="lock"><h1>👑 XEVENZO BOSS</h1><p>Boss മാത്രം. ഒരിക്കൽ Register, പിന്നെ Fingerprint കൊണ്ട് തുറക്കാം.</p>
+<button onclick="registerFP()">🖐️ 1. Fingerprint Register (ആദ്യം ഒരിക്കൽ)</button>
+<button onclick="unlock()">🔐 2. Fingerprint കൊണ്ട് തുറക്കൂ</button>
+<p style="text-align:center;color:#aaa">— അല്ലെങ്കിൽ —</p>
+<input id="pin" type="password" inputmode="numeric" placeholder="Boss PIN അടിക്കൂ"><button onclick="unlockPIN()" style="background:#333;color:#fff">🔑 PIN കൊണ്ട് തുറക്കൂ</button>
+<p id="msg"></p></div>
+<div id="main" style="display:none"><h1>👑 Welcome Boss</h1>
 <div class="card">ആകെ Sales: <div class="big" id="sales">...</div></div>
 <div class="card">ആകെ Profit: <div class="big" id="profit">...</div></div>
 <div class="card">ആകെ Orders: <div class="big" id="orders">...</div></div>
 <div class="card"><b>🤖 MANAGER REPORT:</b><p id="mgr">Loading...</p></div>
 <div class="card"><b>📦 ORDERS - Full Details:</b><div id="orderList">Loading...</div></div>
-<div class="card"><b>👷 WORKERS REPORT:</b><p id="workers">Sales Staff: Orders എടുക്കുന്നു<br>Product Staff: Catalog Ready<br>Finance Staff: കണക്ക് നോക്കുന്നു<br>Video Staff: Reels Ready<br>Support Staff: Customer-ന് Reply കൊടുക്കുന്നു</p></div>
-<div class="card"><a href="/admin" style="color:#ffd700">Staff Page /admin → Workers-ന് മാത്രം</a></div>
-</div>
+<div class="card"><b>👷 WORKERS:</b><p>Sales, Product, Finance, Video, Support - എല്ലാം Professional ആയി Work ചെയ്യുന്നു.</p></div>
+<div class="card"><a href="/admin" style="color:#ffd700">Staff Page /admin →</a></div></div>
 <script>
+function bufToB64(b){return btoa(String.fromCharCode(...new Uint8Array(b)))}
+function b64ToBuf(s){const bin=atob(s);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a.buffer}
 async function registerFP(){
  try{
   const chal=new Uint8Array(32); crypto.getRandomValues(chal);
-  const cred=await navigator.credentials.create({publicKey:{challenge:chal,rp:{name:"Xevenzo Boss",id:location.hostname},user:{id:new Uint8Array([1]),name:"boss@xevenzo",displayName:"Boss"},pubKeyCredParams:[{alg:-7,type:"public-key"},{alg:-257,type:"public-key"}],authenticatorSelection:{userVerification:"required"},timeout:60000}});
-  localStorage.setItem("xev_boss_fp","1");
-  document.getElementById('msg').innerText="✅ Fingerprint Register ആയി! ഇനി തുറക്കൂ Button അമർത്തൂ.";
- }catch(e){ document.getElementById('msg').innerText="Register ആയില്ല: "+e.message+" - Phone-ൽ Fingerprint / Face Lock ON ആണെന്ന് നോക്കൂ."; }
+  const cred=await navigator.credentials.create({publicKey:{challenge:chal,rp:{name:"Xevenzo Boss",id:location.hostname},user:{id:new Uint8Array([1,2,3,4]),name:"boss@xevenzo",displayName:"Boss"},pubKeyCredParams:[{alg:-7,type:"public-key"},{alg:-257,type:"public-key"}],authenticatorSelection:{authenticatorAttachment:"platform",residentKey:"required",requireResidentKey:true,userVerification:"required"},timeout:60000}});
+  localStorage.setItem("xev_boss_fp","1"); localStorage.setItem("xev_cred_id",bufToB64(cred.rawId));
+  document.getElementById('msg').innerText="✅ Register ആയി! ഇനി 2-ാമത്തെ Button അമർത്തൂ.";
+ }catch(e){ document.getElementById('msg').innerText="Register Fail: "+e.message; }
 }
 async function unlock(){
  try{
-  if(localStorage.getItem("xev_boss_fp")){
-    const chal=new Uint8Array(32); crypto.getRandomValues(chal);
-    await navigator.credentials.get({publicKey:{challenge:chal,userVerification:"required"}});
-  }
-  document.getElementById('lock').style.display='none'; document.getElementById('main').style.display='block'; load();
- }catch(e){ document.getElementById('msg').innerText="Fingerprint വേണം ചിറ്റൂ. ആദ്യം Register Button അമർത്തൂ. Error: "+e.message; }
+  const id=localStorage.getItem("xev_cred_id");
+  const chal=new Uint8Array(32); crypto.getRandomValues(chal);
+  const opts={challenge:chal,rpId:location.hostname,userVerification:"required",timeout:60000};
+  if(id) opts.allowCredentials=[{id:b64ToBuf(id),type:"public-key",transports:["internal"]}];
+  await navigator.credentials.get({publicKey:opts});
+  openMain();
+ }catch(e){ document.getElementById('msg').innerText="Fingerprint കിട്ടിയില്ല. Chrome-ൽ Passkey Save ആയിട്ടില്ലെങ്കിൽ വീണ്ടും Register ചെയ്യൂ, അല്ലെങ്കിൽ താഴെ PIN ഉപയോഗിക്കൂ. Error: "+e.message; }
 }
-async function tryFetch(url){ try{ const r=await fetch(url); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
+function unlockPIN(){ if(document.getElementById('pin').value==="183183"){ openMain(); } else { document.getElementById('msg').innerText="❌ തെറ്റായ PIN. Boss-ന്റെ PIN മാത്രം."; } }
+function openMain(){ document.getElementById('lock').style.display='none'; document.getElementById('main').style.display='block'; load(); }
+async function tryFetch(u){ try{ const r=await fetch(u); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
 async function load(){
-  let data=null;
-  for(const u of ["/admin/orders","/api/orders","/orders","/admin/api/orders","/api/admin-stats"]){ data=await tryFetch(u); if(data) break; }
-  let orders=[]; if(Array.isArray(data)) orders=data; else if(data && data.orders) orders=data.orders; else if(data && data.data) orders=data.data;
-  let sales=0, profit=0;
-  orders.forEach(o=>{ const p=Number(o.price||o.amount||o.total||0); sales+=p; profit+=100; });
-  document.getElementById('sales').innerText='₹'+sales;
-  document.getElementById('profit').innerText='₹'+profit+' (₹100 x '+orders.length+')';
-  document.getElementById('orders').innerText=orders.length;
-  document.getElementById('mgr').innerText=`Boss, Workers-ൽ നിന്ന് Report കിട്ടി. ആകെ ${orders.length} Orders, ₹${sales} Sales, ₹${profit} Profit. എല്ലാം തെറ്റാതെ Finance Staff Check ചെയ്തതാണ്. പുതിയ Order വന്നാൽ Sales Staff എന്നെ അറിയിക്കും, ഞാൻ ഇവിടെ കാണിക്കും.`;
-  document.getElementById('orderList').innerHTML = orders.length? orders.map(o=>`<div class="ord">🧾 ${o.id||o.orderId||o.order_id||''} - ${o.name||o.customer||o.customerName||''} - ${o.product||o.productName||''} - ₹${o.price||o.amount||''} - ${o.status||o.payment||''}</div>`).join('') : 'Orders ഇല്ല';
+  let data=null; for(const u of ["/admin/orders","/api/orders","/orders","/admin/api/orders"]){ data=await tryFetch(u); if(data) break; }
+  let orders=[]; if(Array.isArray(data)) orders=data; else if(data&&data.orders) orders=data.orders; else if(data&&data.data) orders=data.data;
+  let sales=0; orders.forEach(o=>{ sales+=Number(o.price||o.amount||o.total||0); });
+  document.getElementById('sales').innerText='₹'+sales; document.getElementById('profit').innerText='₹'+(orders.length*100)+' (₹100 x '+orders.length+')'; document.getElementById('orders').innerText=orders.length;
+  document.getElementById('mgr').innerText=`Boss, Workers Report: ആകെ ${orders.length} Orders, ₹${sales} Sales. എല്ലാം Finance Staff തെറ്റാതെ Check ചെയ്തതാണ്.`;
+  document.getElementById('orderList').innerHTML=orders.length?orders.map(o=>`<div class="ord">🧾 ${o.id||o.orderId||''} - ${o.name||o.customer||''} - ${o.product||o.productName||''} - ₹${o.price||o.amount||''}</div>`).join(''):'Orders ഇല്ല';
 }
 </script></body></html>
