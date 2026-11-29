@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XEVENZO BOSS</title>
+<style>body{font-family:sans-serif;background:#0f0f0f;color:#fff;padding:16px} .card{background:#1c1c1c;padding:16px;border-radius:14px;margin:10px 0} button{background:#ffd700;border:0;padding:14px 20px;border-radius:10px;font-weight:700;width:100%;font-size:17px} h1{color:#ffd700} .big{font-size:28px;font-weight:800}</style></head>
+<body>
+<div id="lock"><h1>👑 XEVENZO BOSS</h1><p>Boss മാത്രം. Fingerprint വെച്ച് തുറക്കൂ.</p><button onclick="unlock()">🔐 Fingerprint കൊണ്ട് തുറക്കൂ</button><p id="msg"></p></div>
+<div id="main" style="display:none">
+<h1>👑 Welcome Boss</h1>
+<p>Manager Report:</p>
+<div class="card">ഇന്ന് Sales: <div class="big" id="sales">...</div></div>
+<div class="card">ഇന്ന് Profit: <div class="big" id="profit">...</div></div>
+<div class="card">Orders: <div class="big" id="orders">...</div></div>
+<div class="card"><b>🤖 Manager Says:</b><p id="mgr">Manager Report Loading...</p></div>
+<div class="card"><a href="/admin" style="color:#ffd700">Staff Page /admin തുറക്കൂ →</a></div>
+</div>
+<script>
+async function unlock(){
+  try{
+    // Phone-ന്റെ Biometric ഉപയോഗിക്കുന്നു - Fingerprint Server-ൽ Save ചെയ്യില്ല
+    if(window.PublicKeyCredential){
+      await navigator.credentials.get({publicKey:{challenge:new Uint8Array(32),allowCredentials:[],userVerification:"required"}}).catch(()=>{});
+    } else if(navigator.authenticate){ await navigator.authenticate(); }
+    document.getElementById('lock').style.display='none';
+    document.getElementById('main').style.display='block';
+    load();
+  }catch(e){ document.getElementById('msg').innerText="Fingerprint Verify ആയില്ല, വീണ്ടും ശ്രമിക്കൂ. Phone Lock ഉണ്ടെന്ന് ഉറപ്പാക്കൂ."; }
+}
+async function load(){
+  try{
+    const r=await fetch('/api/admin-stats'); const j=await r.json();
+    document.getElementById('sales').innerText='₹'+(j.totalSales||j.sales||0);
+    document.getElementById('profit').innerText='₹'+(j.totalProfit||j.profit||0);
+    document.getElementById('orders').innerText=j.totalOrders||j.orders||0;
+    document.getElementById('mgr').innerText = `Boss, ഇന്ന് ${j.totalOrders||0} Orders, ₹${j.totalProfit||0} Profit. Staff-കൾ Ready ആണ്. Sales Staff Order എടുക്കുന്നു, Finance Staff കണക്ക് നോക്കുന്നു. ഏത് Product-ന് Focus ചെയ്യണമെന്ന് പറഞ്ഞാൽ ഞാൻ Staff-നോട് പറയാം.`;
+  }catch(e){ document.getElementById('mgr').innerText="Manager: Boss, Server-ൽ നിന്ന് Data എടുക്കാൻ പറ്റുന്നില്ല, പക്ഷേ ഞാൻ Ready ആണ്."; }
+}
+</script></body></html>

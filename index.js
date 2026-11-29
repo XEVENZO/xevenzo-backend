@@ -395,6 +395,7 @@ startBot();
 const _xevServer = (typeof express !== "undefined" ? express : require("express"))();
 _xevServer.use(express.json({ limit: "15mb" }));
 _xevServer.use(require("./admin_routes"));
+_xevServer.get("/boss", (req,res)=>{ res.sendFile(require("path").join(__dirname,"boss.html")); });
 _xevServer.use("/reels", express.static(path.join(__dirname, "reels")));
 _xevServer.get("/health", (_req, res) => res.send("ok"));
 _xevServer.get("/", (_req, res) => {
