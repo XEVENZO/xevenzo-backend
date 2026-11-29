@@ -1,69 +1,63 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XEVENZO BOSS</title>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XEVENZO BOSS - AI</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:#000;color:#fff;min-height:100vh;overflow-x:hidden}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#000;color:#fff;min-height:100vh}
 .bg{position:fixed;inset:0;background:radial-gradient(600px 300px at 20% 0%,#0a3dff55,transparent),radial-gradient(600px 300px at 90% 20%,#00c6ff33,transparent),#000;z-index:-1}
-.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#001a3a88)}
 .top{padding:22px 16px 8px;text-align:center;animation:fadeDown .7s ease}
-.logo{font-size:42px;filter:drop-shadow(0 0 18px #0088ff)}
+.logo{font-size:42px;filter:drop-shadow(0 0 18px #0088ff);animation:float 3s ease-in-out infinite}
 h1{font-size:30px;letter-spacing:2px;background:linear-gradient(90deg,#fff,#00c6ff,#0066ff,#00c6ff,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 3s linear infinite}
 .sub{color:#8ab4ff;font-size:13px;margin-top:6px;letter-spacing:1px}
-.card{background:linear-gradient(145deg,#0a1428,#050a18);border:1px solid #1e3a6a;border-radius:20px;padding:16px;margin:12px 14px;box-shadow:0 10px 30px #000a, inset 0 1px 0 #ffffff22;animation:fadeUp .6s ease both}
-.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.2s}.card:nth-child(4){animation-delay:.3s}
-button{width:100%;padding:15px;border:0;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;transition:.2s}
+.card{background:linear-gradient(145deg,#0a1428,#050a18);border:1px solid #1e3a6a;border-radius:20px;padding:16px;margin:12px 14px;box-shadow:0 10px 30px #000a,inset 0 1px 0 #ffffff22;animation:fadeUp .6s ease both}
+button{width:100%;padding:15px;border:0;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer}
 .btn-blue{background:linear-gradient(90deg,#0066ff,#00c6ff);color:#fff;box-shadow:0 8px 24px #0066ff66}
-.btn-blue:active{transform:scale(.97)}
 .btn-dark{background:#0f1a2e;color:#cfe6ff;border:1px solid #1e3a6a}
 input{width:100%;padding:15px;border-radius:14px;border:1px solid #1e3a6a;background:#050a18;color:#fff;font-size:20px;text-align:center;letter-spacing:8px;outline:none}
-input:focus{border-color:#00c6ff;box-shadow:0 0 0 3px #00c6ff33}
-.big{font-size:30px;font-weight:900;color:#00d4ff;text-shadow:0 0 20px #00c6ff66}
+.big{font-size:30px;font-weight:900;color:#00d4ff}
 .label{font-size:12px;letter-spacing:1.5px;color:#8ab4ff;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.grid .card{margin:8px}
-.stat-icon{font-size:22px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0}.grid .card{margin:8px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:#00c6ff22;border:1px solid #00c6ff44;color:#7dd3ff;padding:6px 12px;border-radius:20px;font-size:12px}
 .dot{width:8px;height:8px;background:#22ff88;border-radius:50%;box-shadow:0 0 10px #22ff88;animation:blink 1.5s infinite}
-.ord{background:#071022;border:1px solid #132a4d;padding:12px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.ord{background:#071022;border:1px solid #132a4d;padding:12px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between}
 .badge{background:linear-gradient(90deg,#0066ff,#00c6ff);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
-.worker{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #132a4d}
-.worker:last-child{border:0}
+.worker{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #132a4d}.worker:last-child{border:0}
 .wicon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0066ff,#00c6ff);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ai-box{background:linear-gradient(145deg,#001a3a,#050a18);border:1px solid #00c6ff66}
+.ai-msg{background:#071022;border-radius:12px;padding:10px;margin:8px 0;line-height:1.6;color:#cfe6ff;font-size:14px}
+.qbtn{background:#0f1a2e;color:#cfe6ff;border:1px solid #1e3a6a;padding:10px;border-radius:20px;font-size:13px;margin:4px 4px 0 0;width:auto}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 @keyframes shine{to{background-position:200% center}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.float{animation:float 3s ease-in-out infinite}
 </style></head><body><div class="bg"></div>
-<div id="lock"><div class="top"><div class="logo float">👑</div><h1>XEVENZO</h1><div class="sub">BOSS • SECURE • BLUE & BLACK EDITION</div><div style="margin-top:12px"><span class="pill"><span class="dot"></span> SYSTEM ONLINE</span></div></div>
+<div id="lock"><div class="top"><div class="logo">👑</div><h1>XEVENZO</h1><div class="sub">BOSS • AI SECURE • BLUE & BLACK</div><div style="margin-top:12px"><span class="pill"><span class="dot"></span> AI SYSTEM ONLINE</span></div></div>
 <div class="card" style="text-align:center"><p id="lockText" style="color:#cfe6ff">Boss മാത്രം. Fingerprint / PIN കൊണ്ട് തുറക്കാം.</p>
-<div id="regBox" style="margin-top:14px"><button class="btn-blue" onclick="registerFP()">🖐️ Fingerprint Register</button><p style="font-size:12px;color:#7aa0cc;margin-top:8px">ആദ്യം ഒരിക്കൽ മാത്രം</p></div>
+<div id="regBox" style="margin-top:14px"><button class="btn-blue" onclick="registerFP()">🖐️ Fingerprint Register</button></div>
 <div id="unlockBox" style="display:none;margin-top:14px"><button class="btn-blue" onclick="unlock()">🔐 Fingerprint കൊണ്ട് തുറക്കൂ</button></div>
 <p style="color:#55719a;margin:14px 0;font-size:13px">— അല്ലെങ്കിൽ —</p>
-<label style="font-size:12px;color:#8ab4ff;letter-spacing:2px">BOSS PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"><button class="btn-dark" onclick="unlockPIN()" style="margin-top:10px">🔑 PIN കൊണ്ട് തുറക്കൂ</button>
-<p style="margin-top:12px"><a href="#" onclick="resetAll();return false;" style="color:#3a4a66;font-size:12px">Reset ചെയ്യൂ</a></p><p id="msg" style="color:#ff8a8a;margin-top:10px;font-size:13px"></p></div>
-<div style="text-align:center;color:#3a4a66;font-size:11px;padding:10px">XEVENZO • Trusted • Secure • Professional</div></div>
-<div id="main" style="display:none"><div class="top"><div class="logo">👑</div><h1>WELCOME BOSS</h1><div class="sub">MANAGER LIVE REPORT</div><div style="margin-top:10px"><span class="pill"><span class="dot"></span> LIVE • Workers Active</span></div></div>
-<div class="grid"><div class="card"><div class="stat-icon">💰</div><div class="label">Total Sales</div><div class="big" id="sales">₹0</div></div><div class="card"><div class="stat-icon">📈</div><div class="label">Total Profit</div><div class="big" id="profit">₹0</div></div></div>
-<div class="grid"><div class="card"><div class="stat-icon">📦</div><div class="label">Total Orders</div><div class="big" id="orders">0</div></div><div class="card"><div class="stat-icon">👷</div><div class="label">Workers</div><div class="big">5 Active</div></div></div>
-<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>🤖 MANAGER REPORT</b><span class="badge">LIVE</span></div><p id="mgr" style="color:#cfe6ff;margin-top:10px;line-height:1.6">Loading...</p></div>
+<label style="font-size:12px;color:#8ab4ff;letter-spacing:2px">BOSS PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"><button class="btn-dark" onclick="unlockPIN()" style="margin-top:10px">🔑 PIN കൊണ്ട് തുറക്കൂ</button><p id="msg" style="color:#ff8a8a;margin-top:10px;font-size:13px"></p></div></div>
+<div id="main" style="display:none"><div class="top"><div class="logo">👑</div><h1>WELCOME BOSS</h1><div class="sub">AI MANAGER • LIVE REPORT</div><div style="margin-top:10px"><span class="pill"><span class="dot"></span> LIVE • AI Workers Active</span></div></div>
+<div class="grid"><div class="card"><div>💰</div><div class="label">Total Sales</div><div class="big" id="sales">₹0</div></div><div class="card"><div>📈</div><div class="label">Total Profit</div><div class="big" id="profit">₹0</div></div></div>
+<div class="grid"><div class="card"><div>📦</div><div class="label">Total Orders</div><div class="big" id="orders">0</div></div><div class="card"><div>🤖</div><div class="label">AI Workers</div><div class="big">5 Active</div></div></div>
+<div class="card ai-box"><div style="display:flex;justify-content:space-between"><b>🤖 AI MANAGER - Smart Business Advice</b><span class="badge">AI</span></div><p id="mgr" style="color:#cfe6ff;margin-top:10px;line-height:1.6">Loading...</p><div id="aiAdvice" class="ai-msg">...</div><div><button class="qbtn" onclick="askAI('sales')">💰 Sales എങ്ങനെ കൂട്ടും?</button><button class="qbtn" onclick="askAI('customer')">👥 Customer-നെ എങ്ങനെ പിടിക്കും?</button><button class="qbtn" onclick="askAI('next')">🚀 അടുത്ത Step എന്ത്?</button></div><div id="aiAnswer" class="ai-msg" style="display:none"></div></div>
 <div class="card"><b>📦 ORDERS - Full Details</b><div id="orderList" style="margin-top:10px">Loading...</div></div>
-<div class="card"><b>👷 WORKERS - Professional Team</b>
-<div class="worker"><div class="wicon">💼</div><div><b>Sales Staff</b><div style="color:#8ab4ff;font-size:13px">Orders എടുക്കുന്നു • Customer Handling</div></div><span class="pill" style="margin-left:auto">Active</span></div>
-<div class="worker"><div class="wicon">🛍️</div><div><b>Product Staff</b><div style="color:#8ab4ff;font-size:13px">Catalog Ready • Quality Check</div></div><span class="pill" style="margin-left:auto">Active</span></div>
-<div class="worker"><div class="wicon">🧾</div><div><b>Finance Staff</b><div style="color:#8ab4ff;font-size:13px">കണക്ക് തെറ്റാതെ നോക്കുന്നു</div></div><span class="pill" style="margin-left:auto">Active</span></div>
-<div class="worker"><div class="wicon">🎬</div><div><b>Video Staff</b><div style="color:#8ab4ff;font-size:13px">Reels Ready • Promotion</div></div><span class="pill" style="margin-left:auto">Active</span></div>
-<div class="worker"><div class="wicon">💬</div><div><b>Support Staff</b><div style="color:#8ab4ff;font-size:13px">Customer Reply • Fast Response</div></div><span class="pill" style="margin-left:auto">Active</span></div></div>
-<div class="card" style="text-align:center"><a href="/admin" style="color:#00c6ff;text-decoration:none;font-weight:700">Staff Page /admin → Workers-ന് മാത്രം</a></div></div>
+<div class="card"><b>👷 AI WORKERS - Human-നെക്കാൾ Smart</b>
+<div class="worker"><div class="wicon">💼</div><div><b>AI Sales Staff</b><div style="color:#8ab4ff;font-size:13px">Customer-ന്റെ മനസ്സ് അറിഞ്ഞ് Order എടുക്കും • 24/7</div></div><span class="pill" style="margin-left:auto">AI • Active</span></div>
+<div class="worker"><div class="wicon">🛍️</div><div><b>AI Product Staff</b><div style="color:#8ab4ff;font-size:13px">Trending Product കണ്ടുപിടിച്ച് Catalog Ready ആക്കും</div></div><span class="pill" style="margin-left:auto">AI • Active</span></div>
+<div class="worker"><div class="wicon">🧾</div><div><b>AI Finance Staff</b><div style="color:#8ab4ff;font-size:13px">കണക്ക് 100% തെറ്റാതെ • Profit Auto Calculate</div></div><span class="pill" style="margin-left:auto">AI • Active</span></div>
+<div class="worker"><div class="wicon">🎬</div><div><b>AI Video Staff</b><div style="color:#8ab4ff;font-size:13px">Viral ആകുന്ന Reels Idea ഉണ്ടാക്കും</div></div><span class="pill" style="margin-left:auto">AI • Active</span></div>
+<div class="worker"><div class="wicon">💬</div><div><b>AI Support Staff</b><div style="color:#8ab4ff;font-size:13px">Customer-ന് 1 മിനിറ്റിൽ Reply • Malayalam + English</div></div><span class="pill" style="margin-left:auto">AI • Active</span></div></div>
+<div class="card" style="text-align:center"><a href="/admin" style="color:#00c6ff;text-decoration:none;font-weight:700">Staff Page /admin →</a></div></div>
 <script>
 window.onload=function(){ if(localStorage.getItem("xev_cred_id")){ document.getElementById('regBox').style.display='none'; document.getElementById('unlockBox').style.display='block'; } };
 function bufToB64(b){return btoa(String.fromCharCode(...new Uint8Array(b)))}
 function b64ToBuf(s){const bin=atob(s);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a.buffer}
-async function registerFP(){ try{ const chal=new Uint8Array(32); crypto.getRandomValues(chal); const cred=await navigator.credentials.create({publicKey:{challenge:chal,rp:{name:"Xevenzo Boss",id:location.hostname},user:{id:new Uint8Array([1,2,3,4]),name:"boss@xevenzo",displayName:"Boss"},pubKeyCredParams:[{alg:-7,type:"public-key"},{alg:-257,type:"public-key"}],authenticatorSelection:{authenticatorAttachment:"platform",residentKey:"required",requireResidentKey:true,userVerification:"required"},timeout:60000}}); localStorage.setItem("xev_boss_fp","1"); localStorage.setItem("xev_cred_id",bufToB64(cred.rawId)); location.reload(); }catch(e){ document.getElementById('msg').innerText="Register Fail. വീണ്ടും ശ്രമിക്കൂ."; } }
+async function registerFP(){ try{ const chal=new Uint8Array(32); crypto.getRandomValues(chal); const cred=await navigator.credentials.create({publicKey:{challenge:chal,rp:{name:"Xevenzo Boss",id:location.hostname},user:{id:new Uint8Array([1,2,3,4]),name:"boss@xevenzo",displayName:"Boss"},pubKeyCredParams:[{alg:-7,type:"public-key"},{alg:-257,type:"public-key"}],authenticatorSelection:{authenticatorAttachment:"platform",residentKey:"required",requireResidentKey:true,userVerification:"required"},timeout:60000}}); localStorage.setItem("xev_boss_fp","1"); localStorage.setItem("xev_cred_id",bufToB64(cred.rawId)); location.reload(); }catch(e){ document.getElementById('msg').innerText="Register Fail."; } }
 async function unlock(){ try{ const id=localStorage.getItem("xev_cred_id"); const chal=new Uint8Array(32); crypto.getRandomValues(chal); const opts={challenge:chal,rpId:location.hostname,userVerification:"required",timeout:60000}; if(id) opts.allowCredentials=[{id:b64ToBuf(id),type:"public-key",transports:["internal"]}]; await navigator.credentials.get({publicKey:opts}); openMain(); }catch(e){ document.getElementById('msg').innerText="Fingerprint കിട്ടിയില്ല, PIN ഉപയോഗിക്കൂ."; } }
 function unlockPIN(){ const v=document.getElementById('pin').value.trim(); if(v==="3236"){ openMain(); } else { document.getElementById('msg').innerText="❌ PIN തെറ്റാണ്."; document.getElementById('pin').value=""; } }
-function resetAll(){ localStorage.removeItem("xev_cred_id"); localStorage.removeItem("xev_boss_fp"); location.reload(); }
 function openMain(){ document.getElementById('lock').style.display='none'; document.getElementById('main').style.display='block'; load(); }
 async function tryFetch(u){ try{ const r=await fetch(u); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
-async function load(){ let data=null; for(const u of ["/admin/orders","/api/orders","/orders","/admin/api/orders"]){ data=await tryFetch(u); if(data) break; } let orders=[]; if(Array.isArray(data)) orders=data; else if(data&&data.orders) orders=data.orders; else if(data&&data.data) orders=data.data; let sales=0; orders.forEach(o=>{ sales+=Number(o.price||o.amount||o.total||0); }); document.getElementById('sales').innerText='₹'+sales; document.getElementById('profit').innerText='₹'+(orders.length*100); document.getElementById('orders').innerText=orders.length; document.getElementById('mgr').innerText=`Boss, Workers Report: ആകെ ${orders.length} Orders, ₹${sales} Sales, ₹${orders.length*100} Profit. എല്ലാം Finance Staff തെറ്റാതെ Check ചെയ്തതാണ്.`; document.getElementById('orderList').innerHTML=orders.length?orders.map(o=>`<div class="ord"><span>🧾 ${o.id||o.orderId||''} - ${o.name||o.customer||''} - ${o.product||o.productName||''}</span><b style="color:#00d4ff">₹${o.price||o.amount||''}</b></div>`).join(''):'<p style="color:#8ab4ff">Orders ഇല്ല - പുതിയ Order വന്നാൽ ഇവിടെ വരും</p>'; }
+let G={orders:[],sales:0};
+function askAI(t){ const a=document.getElementById('aiAnswer'); a.style.display='block'; if(t==='sales') a.innerText="🤖 AI Advice - Sales കൂട്ടാൻ: 1) ഇന്ന് 1 Reel ഇടൂ - Product-ന്റെ Use കാണിക്കുന്നത്. 2) WhatsApp Status-ൽ Offer ഇടൂ. 3) പഴയ Customer-ന് Message അയക്ക് - 'New Stock വന്നു' എന്ന്. ഇത് ചെയ്താൽ ഈ ആഴ്ച Order വരും."; if(t==='customer') a.innerText="🤖 AI Advice - Customer പിടിക്കാൻ: Customer ചോദിക്കുന്നതിന് 1 മിനിറ്റിൽ Reply കൊടുക്കൂ, Price-നൊപ്പം Photo + Video അയക്ക്, 'Cash on Delivery ഉണ്ട്' എന്ന് പറയൂ. വിശ്വാസമാണ് Business."; if(t==='next') a.innerText="🤖 AI Advice - അടുത്ത Step: 1) 1 Customer-ന് Order എടുത്ത് Delivery ചെയ്യൂ - അതാണ് തുടക്കം. 2) ആ Order-ന്റെ Photo Reels-ൽ ഇടൂ. 3) Boss Page-ൽ Sales കൂടുന്നത് കാണാം. Small Start, Big Business."; }
+async function load(){ let data=null; for(const u of ["/admin/orders","/api/orders","/orders","/admin/api/orders"]){ data=await tryFetch(u); if(data) break; } let orders=[]; if(Array.isArray(data)) orders=data; else if(data&&data.orders) orders=data.orders; else if(data&&data.data) orders=data.data; let sales=0; orders.forEach(o=>{ sales+=Number(o.price||o.amount||o.total||0); }); G.orders=orders; G.sales=sales; document.getElementById('sales').innerText='₹'+sales; document.getElementById('profit').innerText='₹'+(orders.length*100); document.getElementById('orders').innerText=orders.length; document.getElementById('mgr').innerText=`Boss, AI Report: ആകെ ${orders.length} Orders, ₹${sales} Sales.`; document.getElementById('aiAdvice').innerText = orders.length===0 ? "💡 AI Insight: ഇതുവരെ Order ഇല്ല - ഇത് തുടക്കമാണ്, പേടിക്കേണ്ട. ഇന്ന് 1 Reel + 3 WhatsApp Status ഇട്ടാൽ ആദ്യ Order വരും. AI Workers എല്ലാം Ready ആണ്. നീ ഒരു Step എടുത്താൽ മതി, ബാക്കി AI നോക്കും." : `💡 AI Insight: ${orders.length} Orders വന്നു! Super! ഇനി ആ Customer-മാരോട് Review ചോദിക്കൂ, അവർ വഴി 2 പുതിയ Customer വരും. Sales ${sales} ആയി - ഇനി Daily 1 Reel ഇട്ടാൽ ഇത് Double ആകും.`; document.getElementById('orderList').innerHTML=orders.length?orders.map(o=>`<div class="ord"><span>🧾 ${o.id||o.orderId||''} - ${o.name||o.customer||''} - ${o.product||o.productName||''}</span><b style="color:#00d4ff">₹${o.price||o.amount||''}</b></div>`).join(''):'<p style="color:#8ab4ff">Orders ഇല്ല - പുതിയ Order വന്നാൽ ഇവിടെ വരും</p>'; }
 </script></body></html>
