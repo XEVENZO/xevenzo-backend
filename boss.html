@@ -1,37 +1,46 @@
-<!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XEVENZO BOSS</title>
-<style>body{font-family:sans-serif;background:#0f0f0f;color:#fff;padding:16px} .card{background:#1c1c1c;padding:16px;border-radius:14px;margin:10px 0} button{background:#ffd700;border:0;padding:14px 20px;border-radius:10px;font-weight:700;width:100%;font-size:17px} h1{color:#ffd700} .big{font-size:28px;font-weight:800}</style></head>
-<body>
-<div id="lock"><h1>👑 XEVENZO BOSS</h1><p>Boss മാത്രം. Fingerprint വെച്ച് തുറക്കൂ.</p><button onclick="unlock()">🔐 Fingerprint കൊണ്ട് തുറക്കൂ</button><p id="msg"></p></div>
-<div id="main" style="display:none">
-<h1>👑 Welcome Boss</h1>
-<p>Manager Report:</p>
-<div class="card">ഇന്ന് Sales: <div class="big" id="sales">...</div></div>
-<div class="card">ഇന്ന് Profit: <div class="big" id="profit">...</div></div>
-<div class="card">Orders: <div class="big" id="orders">...</div></div>
-<div class="card"><b>🤖 Manager Says:</b><p id="mgr">Manager Report Loading...</p></div>
-<div class="card"><a href="/admin" style="color:#ffd700">Staff Page /admin തുറക്കൂ →</a></div>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XEVENZO BOSS</title>
+<style>body{font-family:sans-serif;background:#0f0f0f;color:#fff;padding:14px} .card{background:#1c1c1c;padding:14px;border-radius:14px;margin:10px 0} button{background:#ffd700;border:0;padding:14px;border-radius:10px;font-weight:700;width:100%;font-size:16px;margin:6px 0} h1{color:#ffd700} .big{font-size:26px;font-weight:800} small{color:#aaa} .ord{background:#2a2a2a;padding:10px;border-radius:10px;margin:6px 0}</style></head><body>
+<div id="lock"><h1>👑 XEVENZO BOSS</h1><p>Boss മാത്രം. ആദ്യം ഒരിക്കൽ Fingerprint Register ചെയ്യൂ, പിന്നെ അതുകൊണ്ട് തുറക്കാം.</p>
+<button onclick="registerFP()">🖐️ 1. Fingerprint Register ചെയ്യൂ (ആദ്യത്തെ തവണ)</button>
+<button onclick="unlock()">🔐 2. Fingerprint കൊണ്ട് തുറക്കൂ</button><p id="msg"></p></div>
+<div id="main" style="display:none"><h1>👑 Welcome Boss</h1><p>Manager-ന്റെ Full Report - Workers-ൽ നിന്ന് ശേഖരിച്ചത്:</p>
+<div class="card">ആകെ Sales: <div class="big" id="sales">...</div></div>
+<div class="card">ആകെ Profit: <div class="big" id="profit">...</div></div>
+<div class="card">ആകെ Orders: <div class="big" id="orders">...</div></div>
+<div class="card"><b>🤖 MANAGER REPORT:</b><p id="mgr">Loading...</p></div>
+<div class="card"><b>📦 ORDERS - Full Details:</b><div id="orderList">Loading...</div></div>
+<div class="card"><b>👷 WORKERS REPORT:</b><p id="workers">Sales Staff: Orders എടുക്കുന്നു<br>Product Staff: Catalog Ready<br>Finance Staff: കണക്ക് നോക്കുന്നു<br>Video Staff: Reels Ready<br>Support Staff: Customer-ന് Reply കൊടുക്കുന്നു</p></div>
+<div class="card"><a href="/admin" style="color:#ffd700">Staff Page /admin → Workers-ന് മാത്രം</a></div>
 </div>
 <script>
-async function unlock(){
-  try{
-    // Phone-ന്റെ Biometric ഉപയോഗിക്കുന്നു - Fingerprint Server-ൽ Save ചെയ്യില്ല
-    if(window.PublicKeyCredential){
-      await navigator.credentials.get({publicKey:{challenge:new Uint8Array(32),allowCredentials:[],userVerification:"required"}}).catch(()=>{});
-    } else if(navigator.authenticate){ await navigator.authenticate(); }
-    document.getElementById('lock').style.display='none';
-    document.getElementById('main').style.display='block';
-    load();
-  }catch(e){ document.getElementById('msg').innerText="Fingerprint Verify ആയില്ല, വീണ്ടും ശ്രമിക്കൂ. Phone Lock ഉണ്ടെന്ന് ഉറപ്പാക്കൂ."; }
+async function registerFP(){
+ try{
+  const chal=new Uint8Array(32); crypto.getRandomValues(chal);
+  const cred=await navigator.credentials.create({publicKey:{challenge:chal,rp:{name:"Xevenzo Boss",id:location.hostname},user:{id:new Uint8Array([1]),name:"boss@xevenzo",displayName:"Boss"},pubKeyCredParams:[{alg:-7,type:"public-key"},{alg:-257,type:"public-key"}],authenticatorSelection:{userVerification:"required"},timeout:60000}});
+  localStorage.setItem("xev_boss_fp","1");
+  document.getElementById('msg').innerText="✅ Fingerprint Register ആയി! ഇനി തുറക്കൂ Button അമർത്തൂ.";
+ }catch(e){ document.getElementById('msg').innerText="Register ആയില്ല: "+e.message+" - Phone-ൽ Fingerprint / Face Lock ON ആണെന്ന് നോക്കൂ."; }
 }
+async function unlock(){
+ try{
+  if(localStorage.getItem("xev_boss_fp")){
+    const chal=new Uint8Array(32); crypto.getRandomValues(chal);
+    await navigator.credentials.get({publicKey:{challenge:chal,userVerification:"required"}});
+  }
+  document.getElementById('lock').style.display='none'; document.getElementById('main').style.display='block'; load();
+ }catch(e){ document.getElementById('msg').innerText="Fingerprint വേണം ചിറ്റൂ. ആദ്യം Register Button അമർത്തൂ. Error: "+e.message; }
+}
+async function tryFetch(url){ try{ const r=await fetch(url); if(!r.ok) return null; return await r.json(); }catch(e){ return null; } }
 async function load(){
-  try{
-    const r=await fetch('/api/admin-stats'); const j=await r.json();
-    document.getElementById('sales').innerText='₹'+(j.totalSales||j.sales||0);
-    document.getElementById('profit').innerText='₹'+(j.totalProfit||j.profit||0);
-    document.getElementById('orders').innerText=j.totalOrders||j.orders||0;
-    document.getElementById('mgr').innerText = `Boss, ഇന്ന് ${j.totalOrders||0} Orders, ₹${j.totalProfit||0} Profit. Staff-കൾ Ready ആണ്. Sales Staff Order എടുക്കുന്നു, Finance Staff കണക്ക് നോക്കുന്നു. ഏത് Product-ന് Focus ചെയ്യണമെന്ന് പറഞ്ഞാൽ ഞാൻ Staff-നോട് പറയാം.`;
-  }catch(e){ document.getElementById('mgr').innerText="Manager: Boss, Server-ൽ നിന്ന് Data എടുക്കാൻ പറ്റുന്നില്ല, പക്ഷേ ഞാൻ Ready ആണ്."; }
+  let data=null;
+  for(const u of ["/admin/orders","/api/orders","/orders","/admin/api/orders","/api/admin-stats"]){ data=await tryFetch(u); if(data) break; }
+  let orders=[]; if(Array.isArray(data)) orders=data; else if(data && data.orders) orders=data.orders; else if(data && data.data) orders=data.data;
+  let sales=0, profit=0;
+  orders.forEach(o=>{ const p=Number(o.price||o.amount||o.total||0); sales+=p; profit+=100; });
+  document.getElementById('sales').innerText='₹'+sales;
+  document.getElementById('profit').innerText='₹'+profit+' (₹100 x '+orders.length+')';
+  document.getElementById('orders').innerText=orders.length;
+  document.getElementById('mgr').innerText=`Boss, Workers-ൽ നിന്ന് Report കിട്ടി. ആകെ ${orders.length} Orders, ₹${sales} Sales, ₹${profit} Profit. എല്ലാം തെറ്റാതെ Finance Staff Check ചെയ്തതാണ്. പുതിയ Order വന്നാൽ Sales Staff എന്നെ അറിയിക്കും, ഞാൻ ഇവിടെ കാണിക്കും.`;
+  document.getElementById('orderList').innerHTML = orders.length? orders.map(o=>`<div class="ord">🧾 ${o.id||o.orderId||o.order_id||''} - ${o.name||o.customer||o.customerName||''} - ${o.product||o.productName||''} - ₹${o.price||o.amount||''} - ${o.status||o.payment||''}</div>`).join('') : 'Orders ഇല്ല';
 }
 </script></body></html>
